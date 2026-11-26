@@ -495,11 +495,11 @@
       }
 
       /* ===== PROJECT ===== */
-      .projects {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 30px;
-      }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 30px;
+}
 
       .project-card {
         background: linear-gradient(160deg, #112240, #0d1b2a);
@@ -515,11 +515,14 @@
         box-shadow: 0 20px 40px rgba(232, 160, 32, 0.12);
       }
 
-      .project-card img {
-        width: 100%;
-        height: 240px;
-        object-fit: cover;
-      }
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1894 / 949;
+  object-fit: cover;
+  background: #0a1628;
+}
 
       .project-content {
         padding: 24px;
@@ -748,6 +751,9 @@
           font-size: 14px;
           padding: 7px 14px;
         }
+        .projects {
+  grid-template-columns: 1fr;
+}
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1014,33 +1020,41 @@
 </p>
           </div>
         </div>
-                <div class="project-card">
-          <img src="data bencana.jpg" alt="Data Bencana" />
-          <div class="project-content">
-            <h3>Data Bencana</h3>
-            <p>
-              Sistem manajemen data bencana bpbd prov sumatera barat.
-            </p>
-          </div>
-        </div>
-                <div class="project-card">
-          <img src="kontegensi.jpg" alt="Kontegensi" />
-          <div class="project-content">
-            <h3>Data Bencana Kontegensi</h3>
-            <p>
-              Dasboard Bencana Kontegensi Sumatera Barat.
-            </p>
-          </div>
-        </div>
-                <div class="project-card">
-          <img src="sistem gudang.jpg" alt="Sistem Gudang" />
-          <div class="project-content">
-            <h3>Sistem Gudang</h3>
-            <p>
-              Sistem gudang bpbd prov sumatera barat.
-            </p>
-          </div>
-        </div>
+<div class="project-card">
+  <img src="data bencana.jpg" alt="Data Bencana" />
+  <div class="project-content">
+    <h3>Data Bencana</h3>
+    <p>
+      Sistem manajemen data kebencanaan BPBD Provinsi Sumatera Barat untuk
+      mencatat, mengelola, dan merekap kejadian bencana, meliputi lokasi,
+      waktu kejadian, jenis bencana, serta dampak korban dan kerusakan,
+      dilengkapi laporan untuk mendukung pengambilan keputusan.
+    </p>
+  </div>
+</div>
+<div class="project-card">
+  <img src="kontegensi.jpg" alt="Kontegensi" />
+  <div class="project-content">
+    <h3>Data Bencana Kontegensi</h3>
+    <p>
+      Dashboard pemantauan bencana kontingensi Sumatera Barat yang
+      menampilkan ringkasan data secara visual, sehingga memudahkan
+      pemantauan kondisi dan kesiapsiagaan penanganan bencana di setiap
+      wilayah.
+    </p>
+  </div>
+</div>
+<div class="project-card">
+  <img src="sistem gudang.jpg" alt="Sistem Gudang" />
+  <div class="project-content">
+    <h3>Sistem Gudang</h3>
+    <p>
+      Sistem pengelolaan gudang logistik BPBD Provinsi Sumatera Barat untuk
+      mencatat barang masuk dan keluar, memantau ketersediaan stok bantuan,
+      serta menyajikan laporan persediaan secara terstruktur.
+    </p>
+  </div>
+</div>
       </div>
     </section>
 
