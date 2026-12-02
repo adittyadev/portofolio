@@ -121,114 +121,98 @@
       .hero {
         position: relative;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 90px;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
         min-height: 100vh;
-        padding: 110px 8% 80px;
+        padding: 110px 8% 40px;
         background: radial-gradient(
-          ellipse at right center,
+          ellipse at center,
           #1a3a5c 0%,
-          var(--bg-primary) 65%
+          var(--bg-primary) 70%
         );
         overflow: hidden;
       }
-      .hero::before {
-        content: "";
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      /* Panggung: tulisan di belakang, foto di depan */
+      .hero-stage {
+        position: relative;
+        width: 100%;
+        max-width: 1100px;
+        height: clamp(320px, 52vh, 520px);
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        overflow: hidden;
+      }
+      .hero-bg-text {
         position: absolute;
         inset: 0;
-        background-image: radial-gradient(
-          rgba(232, 160, 32, 0.2) 1px,
-          transparent 1px
-        );
-        background-size: 28px 28px;
-        -webkit-mask-image: radial-gradient(
-          ellipse at 70% 50%,
-          #000 0%,
-          transparent 70%
-        );
-        mask-image: radial-gradient(
-          ellipse at 70% 50%,
-          #000 0%,
-          transparent 70%
-        );
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(110px, 22vw, 330px);
+        line-height: 1;
+        letter-spacing: 2px;
+        color: var(--accent);
+        white-space: nowrap;
+        user-select: none;
         pointer-events: none;
       }
-      .hero-text,
-      .hero-photo {
+      .hero-cutout {
         position: relative;
+        z-index: 2;
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: bottom;
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+      }
+
+      .hero-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
       }
       .hero-text {
-        max-width: 620px;
+        max-width: 560px;
       }
       .hero-text h1 {
         font-family: "Bebas Neue", sans-serif;
-        font-size: 72px;
-        letter-spacing: 3px;
-        margin-bottom: 8px;
-        line-height: 1.02;
+        font-size: 40px;
+        letter-spacing: 2px;
+        line-height: 1.05;
+        margin-bottom: 10px;
       }
       .hero-text h1 span {
         color: var(--accent);
         display: block;
       }
-      .hero-role {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 28px;
-        letter-spacing: 3px;
-        color: var(--accent-soft);
-        min-height: 40px;
-        margin-bottom: 18px;
-      }
-      .cursor {
-        display: inline-block;
-        width: 3px;
-        height: 24px;
-        margin-left: 4px;
-        background: var(--accent);
-        vertical-align: -3px;
-        animation: blink 1s steps(1) infinite;
-      }
       .hero-text p {
-        max-width: 560px;
         color: var(--text-secondary);
-        font-size: 18px;
-      }
-      .hero-cta {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-top: 32px;
-      }
-      .btn {
-        text-decoration: none;
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 18px;
-        letter-spacing: 2px;
-        padding: 12px 30px;
-        border-radius: 999px;
-        transition: 0.3s;
-      }
-      .btn-primary {
-        background: linear-gradient(135deg, var(--accent), var(--accent-soft));
-        color: #000;
-      }
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(232, 160, 32, 0.35);
-      }
-      .btn-outline {
-        border: 1.5px solid var(--accent);
-        color: var(--text-primary);
-      }
-      .btn-outline:hover {
-        background: rgba(232, 160, 32, 0.14);
-        transform: translateY(-2px);
+        font-size: 16px;
       }
       .hero-social {
         display: flex;
         gap: 14px;
-        margin-top: 28px;
       }
       .hero-social a {
         width: 46px;
@@ -252,46 +236,21 @@
         color: #000;
         transform: translateY(-3px);
       }
-      .hero-photo {
-        flex-shrink: 0;
-        width: 320px;
-        height: 380px;
-      }
-      .hero-photo::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border: 2px solid var(--accent);
-        border-radius: 26px;
-        transform: translate(18px, 18px);
-      }
-      .hero-photo img {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 26px;
-        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-      }
-      .hero-text > *,
-      .hero-photo {
+
+      .hero-top,
+      .hero-bg-text,
+      .hero-cutout,
+      .hero-bottom {
         animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
       }
-      .hero-text h1 {
+      .hero-bg-text {
         animation-delay: 0.1s;
       }
-      .hero-role {
-        animation-delay: 0.25s;
-      }
-      .hero-text p {
-        animation-delay: 0.4s;
-      }
-      .hero-cta,
-      .hero-social {
-        animation-delay: 0.55s;
-      }
-      .hero-photo {
+      .hero-cutout {
         animation-delay: 0.3s;
+      }
+      .hero-bottom {
+        animation-delay: 0.5s;
       }
       @keyframes rise {
         from {
@@ -301,11 +260,6 @@
         to {
           opacity: 1;
           transform: none;
-        }
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0;
         }
       }
 
@@ -412,16 +366,6 @@
       }
 
       /* PROJECT */
-      .project-group {
-        font-family: "Bebas Neue", sans-serif;
-        font-size: 26px;
-        letter-spacing: 2px;
-        color: var(--accent);
-        margin: 0 0 24px;
-      }
-      .project-group:not(:first-of-type) {
-        margin-top: 60px;
-      }
       .projects {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
@@ -460,21 +404,6 @@
         font-size: 15px;
         color: var(--text-secondary);
         line-height: 1.7;
-      }
-      .tech {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 14px;
-      }
-      .tech span {
-        padding: 3px 12px;
-        border-radius: 999px;
-        background: rgba(232, 160, 32, 0.12);
-        border: 1px solid rgba(232, 160, 32, 0.25);
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--accent-soft);
       }
 
       /* CONTACT */
@@ -642,24 +571,21 @@
 
       @media (max-width: 768px) {
         .hero {
-          flex-direction: column-reverse;
-          gap: 56px;
-          text-align: center;
-          padding-top: 120px;
+          padding-top: 100px;
+        }
+        .hero-top {
+          font-size: 15px;
+        }
+        .hero-stage {
+          height: 340px;
+        }
+        .hero-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
         }
         .hero-text h1 {
-          font-size: 52px;
-        }
-        .hero-text p {
-          margin: 0 auto;
-        }
-        .hero-cta,
-        .hero-social {
-          justify-content: center;
-        }
-        .hero-photo {
-          width: 240px;
-          height: 290px;
+          font-size: 32px;
         }
         .exp-grid,
         .contact-card,
@@ -681,9 +607,10 @@
         html {
           scroll-behavior: auto;
         }
-        .hero-text > *,
-        .hero-photo,
-        .cursor {
+        .hero-top,
+        .hero-bg-text,
+        .hero-cutout,
+        .hero-bottom {
           animation: none;
         }
       }
@@ -702,15 +629,27 @@
 
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero-text">
-        <h1>Halo, Saya <span>Adittya Alyandra</span></h1>
-        <p>
-          Lulusan S1 Sistem Informasi Universitas Jayanusa yang berfokus pada
-          pengembangan aplikasi web dan mobile serta perancangan database.
-          Berpengalaman membangun sistem informasi dengan PHP, CodeIgniter 4,
-          Laravel, dan MySQL, termasuk sistem nyata di BPBD Provinsi Sumatera
-          Barat.
-        </p>
+      <div class="hero-top">
+        <span>Creative Portfolio</span>
+        <span>2026</span>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-bg-text" aria-hidden="true">PORTFOLIO</div>
+        <img class="hero-cutout" src="adit.png" alt="Foto Adittya Alyandra" />
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-text">
+          <h1>Halo, Saya <span>Adittya Alyandra</span></h1>
+          <p>
+            Lulusan S1 Sistem Informasi Universitas Jayanusa yang berfokus pada
+            pengembangan aplikasi web dan mobile serta perancangan database.
+            Berpengalaman membangun sistem informasi dengan PHP, CodeIgniter 4,
+            Laravel, dan MySQL, termasuk sistem nyata di BPBD Provinsi Sumatera
+            Barat.
+          </p>
+        </div>
         <div class="hero-social">
           <a
             href="https://github.com/adittyadev"
@@ -778,9 +717,6 @@
             </svg>
           </a>
         </div>
-      </div>
-      <div class="hero-photo">
-        <img src="adit.png" alt="Foto Adittya Alyandra" />
       </div>
     </section>
 
@@ -1156,42 +1092,6 @@
           .classList.toggle("show", window.scrollY > 400);
         updateNav();
       });
-
-      // Efek mengetik untuk peran
-      (function () {
-        const el = document.getElementById("typed");
-        if (
-          !el ||
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const roles = [
-          "Web Developer",
-          "Mobile Developer",
-          "UI/UX Designer",
-          "Lulusan Sistem Informasi",
-        ];
-        let r = 0,
-          i = roles[0].length,
-          deleting = true;
-        function tick() {
-          const word = roles[r];
-          el.textContent = word.slice(0, i);
-          let delay = deleting ? 45 : 85;
-          if (!deleting && i === word.length) {
-            deleting = true;
-            delay = 1600;
-          } else if (deleting && i === 0) {
-            deleting = false;
-            r = (r + 1) % roles.length;
-            delay = 300;
-          } else {
-            i += deleting ? -1 : 1;
-          }
-          setTimeout(tick, delay);
-        }
-        setTimeout(tick, 1800);
-      })();
       updateNav();
     </script>
   </body>
