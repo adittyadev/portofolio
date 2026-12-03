@@ -687,6 +687,103 @@
           animation: none;
         }
       }
+
+      /* Tombol unduh */
+button.btn {
+  border: none;
+  cursor: pointer;
+}
+
+/* Tampilan saat dicetak / disimpan ke PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  :root {
+    --bg-primary: #fff;
+    --bg-secondary: #f8fafc;
+    --bg-card: #f1f5f9;
+    --accent: #b7791f;
+    --accent-soft: #b7791f;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+  }
+  body,
+  .alt,
+  #projects,
+  .contact-section,
+  .hero {
+    background: #fff !important;
+    color: #0f172a;
+  }
+  .navbar,
+  #scrollTop,
+  .hero-cta,
+  .hero-social,
+  .contact-form,
+  .exp-icon,
+  .hero::before,
+  .hero-photo::before {
+    display: none !important;
+  }
+  section {
+    padding: 24px 0;
+  }
+  .hero {
+    min-height: auto;
+    padding: 0 0 24px;
+    gap: 40px;
+  }
+  .hero-text > *,
+  .hero-photo {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .hero-text h1 {
+    font-size: 48px;
+  }
+  .hero-photo {
+    width: 200px;
+    height: 240px;
+  }
+  h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    break-after: avoid;
+  }
+  .skill-group,
+  .exp-card,
+  .project-card,
+  .gallery figure,
+  .contact-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0;
+    background: #fff !important;
+  }
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .contact-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .contact-social a {
+    color: #0f172a;
+    background: #f1f5f9;
+  }
+}
     </style>
   </head>
   <body>
@@ -782,6 +879,11 @@
       <div class="hero-photo">
         <img src="adit.png" alt="Foto Adittya Alyandra" />
       </div>
+      <div class="hero-cta">
+  <button type="button" id="downloadPdf" class="btn btn-primary">
+    UNDUH PDF
+  </button>
+</div>
     </section>
 
     <!-- SKILLS -->
@@ -1139,6 +1241,18 @@
       const sections = [...navLinks].map((a) =>
         document.querySelector(a.getAttribute("href")),
       );
+      document.getElementById("downloadPdf").addEventListener("click", () => {
+  const oldTitle = document.title;
+  document.title = "Portfolio-Adittya-Alyandra"; // jadi nama file PDF
+  // pastikan gambar lazy-load ikut termuat sebelum dicetak
+  document
+    .querySelectorAll('img[loading="lazy"]')
+    .forEach((img) => (img.loading = "eager"));
+  window.addEventListener("afterprint", () => (document.title = oldTitle), {
+    once: true,
+  });
+  setTimeout(() => window.print(), 300);
+});
       function updateNav() {
         const pos = window.scrollY + window.innerHeight * 0.35;
         let current = 0;
